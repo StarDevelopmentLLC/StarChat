@@ -1,16 +1,12 @@
 package com.stardevllc.starchat.registry;
 
+import com.stardevllc.registry.HashRegistry;
+import com.stardevllc.registry.RegistryFlag;
 import com.stardevllc.starchat.rooms.ChatRoom;
-import com.stardevllc.starlib.event.bus.ReflectionEventBus;
 import com.stardevllc.starlib.objects.key.Keys;
-import com.stardevllc.starlib.registry.AbstractRegistry;
 
-import java.util.HashMap;
-import java.util.Set;
-
-public class RoomRegistry extends AbstractRegistry<ChatRoom> {
-    
+public class RoomRegistry extends HashRegistry<ChatRoom> {
     public RoomRegistry(SpaceRegistry spaceRegistry) {
-        super(ChatRoom.class, Keys.of("chatrooms"), "Chat Rooms", new HashMap<>(), spaceRegistry, false, new ReflectionEventBus(), Set.of());
+        super(Keys.of("chatrooms"), "Chat Rooms", RegistryFlag.UNREGISTERING);
     }
 }

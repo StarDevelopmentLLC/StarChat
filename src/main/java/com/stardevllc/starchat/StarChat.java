@@ -157,7 +157,7 @@ public class StarChat extends ExtendedJavaPlugin implements Listener {
             }
         }
         
-        spacesToRemove.forEach(c -> this.channelRegistry.remove(c));
+        spacesToRemove.forEach(c -> this.channelRegistry.unregister(c));
         
         generateDefaultConfigOptions();
         loadDefaultChannels();
@@ -281,14 +281,14 @@ public class StarChat extends ExtendedJavaPlugin implements Listener {
     
     public void unloadGlobalChannel() {
         if (globalChannel != null) {
-            this.channelRegistry.remove(globalChannel.getName());
+            this.channelRegistry.unregister(globalChannel.getName());
             this.globalChannel = null;
         }
     }
     
     public void unloadStaffChannel() {
         if (staffChannel != null) {
-            this.channelRegistry.remove(staffChannel.getName());
+            this.channelRegistry.unregister(staffChannel.getName());
             this.staffChannel = null;
         }
     }

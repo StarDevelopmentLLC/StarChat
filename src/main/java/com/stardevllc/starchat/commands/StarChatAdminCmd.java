@@ -446,7 +446,7 @@ public class StarChatAdminCmd implements TabExecutor {
                 }
 
                 chatChannel.getConfig().delete();
-                plugin.getChannelRegistry().remove(chatChannel.getName());
+                plugin.getChannelRegistry().unregister(chatChannel.getName());
                 StarColors.coloredMessage(sender, "&eYou deleted the chat channel &b" + chatChannel.getName());
             }
 
@@ -613,7 +613,7 @@ public class StarChatAdminCmd implements TabExecutor {
                 return true;
             }
             
-            plugin.getChannelRegistry().remove(oldName);
+            plugin.getChannelRegistry().unregister(oldName);
             plugin.getGlobalChannel().getConfig().renameFile(newName);
             plugin.getGlobalChannel().setName(newName);
             plugin.getGlobalChannel().saveConfig();
