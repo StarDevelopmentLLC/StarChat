@@ -98,7 +98,7 @@ public class ChatCmd implements TabExecutor {
         }
         
         List<String> channels = new LinkedList<>();
-        channels.addAll(plugin.getChannelRegistry().keySet().stream().map(k -> k.toString().toLowerCase()).toList());
+        channels.addAll(plugin.getChannelRegistry().keySet().stream().map(k -> k.toString().toLowerCase().replace("channels/", "")).toList());
         channels.addAll(plugin.getChatSelectors().keySet().stream().map(String::toLowerCase).toList());
         
         String name = args[0].toLowerCase();
